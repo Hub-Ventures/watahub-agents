@@ -1,0 +1,36 @@
+{
+  "name": "watahub-agent-vercel-ai-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A WhatsApp agent for a business, on Next.js and the Vercel AI SDK, answering through Watahub",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test",
+    "simulate": "node --env-file-if-exists=.env.local scripts/simulate.mjs http://localhost:3000/webhook"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.111",
+    "@ai-sdk/openai": "4.0.125",
+    "ai": "7.0.184",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "packageManager": "pnpm@10.30.2"
+}
