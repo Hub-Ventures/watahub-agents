@@ -1,0 +1,44 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  template:
+    strategy:
+      matrix:
+        template: [vercel-ai-sdk, cloudflare-agents]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ matrix.template }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ${{ matrix.template }}/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ${{ matrix.template }}/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  # Each template is self-contained for its deploy button, so these files are copies that must stay equal.
+  shared-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for file in scripts/mock-watahub.mjs scripts/simulate.mjs; do
+            cmp "vercel-ai-sdk/$file" "cloudflare-agents/$file"
+          done
+          for file in agent config delivery model signature; do
+            cmp "vercel-ai-sdk/lib/$file.ts" "cloudflare-agents/src/$file.ts"
+          done
