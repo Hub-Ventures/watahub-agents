@@ -1,0 +1,56 @@
+{
+  "name": "watahub-agent-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A WhatsApp agent for a business, on Cloudflare Agents (one Durable Object per conversation), answering through Watahub",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test",
+    "simulate": "node --env-file-if-exists=.dev.vars scripts/simulate.mjs http://localhost:8787/webhook"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.111",
+    "@ai-sdk/openai": "4.0.125",
+    "agents": "0.34.1",
+    "ai": "7.0.184",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.0",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.0"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "packageManager": "pnpm@10.30.2",
+  "cloudflare": {
+    "bindings": {
+      "WATAHUB_API_KEY": {
+        "description": "A Watahub API key with the **read** and **send** scopes: [app.watahub.dev](https://app.watahub.dev) → API keys → *Read and send*."
+      },
+      "WATAHUB_WEBHOOK_SECRET": {
+        "description": "The signing secret you will give the Watahub webhook that points at `https://<this worker>/webhook`. Generate one with `openssl rand -hex 32`."
+      },
+      "BUSINESS_NAME": {
+        "description": "The business the agent works for. It only talks about this business."
+      },
+      "BUSINESS_DESCRIPTION": {
+        "description": "What the business does: hours, prices, policies and frequent questions. The agent answers only from this."
+      },
+      "ANTHROPIC_API_KEY": {
+        "description": "From [console.anthropic.com](https://console.anthropic.com). To use OpenAI instead, set `AI_MODEL` to `openai:<model>` and add `OPENAI_API_KEY`."
+      },
+      "AI_MODEL": {
+        "description": "`anthropic:<model>` or `openai:<model>`."
+      }
+    }
+  }
+}

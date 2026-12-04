@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "watahub-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-20",
+  // Also fills process.env with the vars and secrets, where the AI SDK providers read their API keys.
+  "compatibility_flags": ["nodejs_compat"],
+  // One Conversation Durable Object per WhatsApp conversation: its memory, deduplication and retries.
+  "durable_objects": {
+    "bindings": [{ "name": "CONVERSATIONS", "class_name": "Conversation" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation"] }],
+  "vars": {
+    "AI_MODEL": "anthropic:claude-sonnet-5-5"
+  },
+  "observability": { "enabled": true }
+}

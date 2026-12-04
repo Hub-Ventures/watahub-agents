@@ -1,0 +1,5 @@
+WATAHUB_API_KEY= # A Watahub API key with the read and send scopes
+WATAHUB_WEBHOOK_SECRET= # The signing secret of the Watahub webhook pointing at https://<worker>/webhook
+BUSINESS_NAME= # Who the agent works for
+BUSINESS_DESCRIPTION= # What the business does: hours, prices, policies, frequent questions
+ANTHROPIC_API_KEY= # Or set AI_MODEL=openai:<model> and OPENAI_API_KEY
